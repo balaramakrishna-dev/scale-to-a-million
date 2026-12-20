@@ -3,7 +3,7 @@ from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
 
-from app.api.routes import health, posts
+from app.api.routes import auth, health, posts, users
 from app.core.config import get_settings
 from app.db.pool import create_pool
 
@@ -24,6 +24,8 @@ def create_app() -> FastAPI:
     settings = get_settings()
     app = FastAPI(title=settings.app_name, lifespan=lifespan)
     app.include_router(health.router, prefix="/api")
+    app.include_router(auth.router, prefix="/api")
+    app.include_router(users.router, prefix="/api")
     app.include_router(posts.router, prefix="/api")
     return app
 

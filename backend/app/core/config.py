@@ -20,6 +20,13 @@ class Settings(BaseSettings):
     db_pool_max_size: int = 10
     db_command_timeout: float = 5.0
 
+    # Signs access tokens. Anyone who knows it can create valid tokens,
+    # so set a long random value outside local development.
+    jwt_secret: str = "local-dev-secret-change-me-at-least-32-bytes"
+    jwt_algorithm: str = "HS256"
+    access_token_minutes: int = 15
+    refresh_token_days: int = 7
+
 
 @lru_cache
 def get_settings() -> Settings:
